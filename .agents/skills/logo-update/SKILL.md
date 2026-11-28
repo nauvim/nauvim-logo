@@ -31,12 +31,15 @@ Illustrator settings and [publishing procedure](../../../README.md#publish-a-log
    the following export instructions, and wait for `Updated dst`.
 
    - Open `src/nauvim-logo.ai` in Adobe Illustrator and choose
-     **File > Export > Export As** for each format.
+     **File > Export > Export As** for each format. For both PNG and SVG,
+     check **Use Artboards**, select **Range**, and enter `1`.
    - Export `dst/nauvim-logo.png` at **300 dpi**.
    - For `dst/nauvim-logo.svg`, use **Presentation Attributes** for
      **Styling**, **Convert to Outlines** for **Font**, **Preserve** for
      **Images**, and **Minimal** for **Object IDs**. Set **Decimal** to
      **4** and enable **Minify** and **Responsive**.
+   - If Illustrator adds an artboard suffix, rename the exports to the exact
+     paths above.
 
 ## Verify and publish
 
@@ -49,8 +52,9 @@ replies `Updated dst`.
    context, use the maintainer's confirmation for the current pushed source
    if its identity is clear.
 2. On `Updated dst`, check the working copies of both exports with the same
-   script. Inspect the images against the source or the previous exports for
-   visible errors before publishing. Use the maintainer's confirmation for
+   script. Check that the PNG and SVG have the same artboard framing.
+   Inspect the images against the source or the previous exports for visible
+   errors before publishing. Use the maintainer's confirmation for
    Illustrator settings that cannot be recovered from the files. If a check
    fails, report the affected file and request a corrected export.
 3. Read [publishing.md](references/publishing.md). Commit and push the verified

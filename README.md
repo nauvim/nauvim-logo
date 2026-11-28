@@ -26,7 +26,9 @@ Illustrator exports the PNG and SVG files to `dst/`.
 ### Export the logo
 
 Open `src/nauvim-logo.ai` in Illustrator and choose **File > Export > Export As**
-for each format.
+for each format. In both export dialogs, check **Use Artboards**, select
+**Range**, and enter `1`. This uses the first artboard as the canvas for both
+files.
 
 - Save the PNG as `dst/nauvim-logo.png` at **300 dpi**.
 - Save the SVG as `dst/nauvim-logo.svg` with the settings below.
@@ -40,6 +42,9 @@ for each format.
 | Decimal | 4 |
 | Minify | Yes |
 | Responsive | Yes |
+
+If Illustrator adds an artboard suffix to either filename, rename the export to
+the path listed above.
 
 ### Publish a logo update
 
