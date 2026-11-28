@@ -47,14 +47,22 @@ For each repository:
 1. Read its instructions and inspect its current default branch for uses of
    the Nauvim logo. Start from that branch in an isolated checkout or use
    the GitHub connector. Preserve any existing local work in that repository.
-2. Update the existing logo uses with the matching files from the pushed
-   export commit. A repository with no logo use gets a copy of
-   `dst/nauvim-logo.svg` at `assets/nauvim-logo.svg` and an image under its
-   README title. Include or retain credit to Masato Nakata and links to the
-   central source and [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/)
-   wherever the artwork is redistributed. Check that the files or links resolve.
+2. Update the existing logo uses with the assets from the pushed export
+   commit. Inspect each project's current documentation, build settings, and
+   packaging for the logo settings supported by its framework.
+
+   | Repository | Logo integration |
+   | --- | --- |
+   | `nauvim-spec` | Use the SVG in the Markdown specification and README. |
+   | `nauvim-core` | Set rustdoc's crate-level `html_logo_url` to the SVG from the pinned export commit. Check the generated API documentation. |
+   | `nauvim-plugin` | Use the SVG in the README. Neovim help is plain text. |
+   | `nauvim` | Generate PNGs from the published PNG at the sizes in the macOS `AppIcon` catalog and for the Linux `hicolor` icon. Check the GTK icon name and desktop entry against the application ID. |
+
+   Update any README logo already displayed by the project. Keep the README
+   entry to the image. Verify that each asset resolves from its consumer
+   or is bundled by its build.
 3. Verify that the diff contains only the logo and changes needed to display
-   and credit it. Use `chore/update-logo-<id>` as the head branch and the
+   it. Use `chore/update-logo-<id>` as the head branch and the
    repository's default branch as the base. Reference the central export
    commit in the downstream commit and link to it in the pull request. Use
    pull requests only and leave version fields and release metadata untouched.
